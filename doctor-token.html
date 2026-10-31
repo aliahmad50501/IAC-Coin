@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOCTOR Token ($DOCTOR) — Founder Ali Ahmed | Bio-Mining Protocol</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+<link rel="alternate icon" href="favicon.ico">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- SOUND ASSET EMBED: read.mp5 -->
+<audio id="mainAudio" preload="auto">
+  <source src="read.mp5" type="audio/mpeg">
+  <source src="static/audio/read.mp5" type="audio/mpeg">
+</audio>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="tick-item">$DOCTOR <span class="tick-up">▲ +14.2%</span> — $0.0847</span>
+    <span class="tick-item">FOUNDER: ALI AHMED</span>
+    <span class="tick-item">PRANTHY NODE: 0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6</span>
+    <span class="tick-item">VIOLET VAULT: 0x89F12A0b3456C19D40e4fA14917B4533C556D0B7</span>
+    <span class="tick-item">AUDIO GUIDE: read.mp5 ACTIVE</span>
+    <span class="tick-item">MIN. ALLOCATION: 50.00 $DOCTOR</span>
+    <span class="tick-item">MIN. REWARD: 2.50 $DOCTOR</span>
+    <span class="tick-item">$DOCTOR <span class="tick-up">▲ +14.2%</span> — $0.0847</span>
+    <span class="tick-item">FOUNDER: ALI AHMED</span>
+  </div>
+</div>
+
+<!-- AUDIO BAR: read.mp5 & SOUND CONTROLS -->
+<div class="audio-bar">
+  <div class="audio-info">
+    <div class="audio-visualizer" id="audioVisualizer">
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+      <div class="visualizer-bar"></div>
+    </div>
+    <div class="audio-label">
+      <span>🎵 SOUND:</span>
+      <strong id="audioTrackName">read.mp5 (Doctor Token Bio-Protocol Audio)</strong>
+    </div>
+  </div>
+
+  <div class="audio-actions">
+    <button class="audio-btn" id="playAudioBtn" onclick="toggleAudioPlayback()">
+      ▶ Play read.mp5
+    </button>
+    <button class="audio-btn" id="aiVoiceBtn" onclick="toggleAiVoiceNarration()">
+      🗣 AI Voice Narrator
+    </button>
+    <button class="audio-btn active" id="sfxToggleBtn" onclick="toggleSoundFX()">
+      🔔 Sound FX: ON
+    </button>
+    <span style="font-family:'Share Tech Mono';font-size:0.75rem;color:var(--muted)">VOL:</span>
+    <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="0.7" style="width:70px;accent-color:var(--green);cursor:pointer" oninput="changeVolume(this.value)">
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo-box">
+    <div class="logo-badge">+</div>
+    <div class="logo-title">DOCTOR<span>TOKEN</span></div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#addresses">Addresses</a></li>
+    <li><a href="#mining">Mining Rig</a></li>
+    <li><a href="#tokenomics">Tokenomics</a></li>
+  </ul>
+
+  <div class="nav-btns">
+    <!-- THE PROMINENT VIOLET BUTTON (APPEARS AFTER LOGIN) -->
+    <button id="navVioletBtn" class="btn btn-violet" onclick="openVioletModal()">
+      <span>⚡ VIOLET VAULT</span>
+    </button>
+
+    <div id="unauthNav" style="display:flex;gap:10px">
+      <button class="btn btn-outline" onclick="openModal('login')">Sign In</button>
+      <button class="btn btn-solid" onclick="openModal('signup')">Sign Up</button>
+    </div>
+
+    <div id="authNav" style="display:none;align-items:center;gap:10px">
+      <span style="font-family:'Share Tech Mono';font-size:0.85rem;color:var(--green)" id="userDisplay"></span>
+      <button class="btn btn-outline" style="border-color:#ff5f56;color:#ff9490" onclick="logoutMiner()">Sign Out</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="badge">● BIO-MINING & HEALTHCARE DEFI POOL LIVE</div>
+
+  <div class="founder-pill">
+    <span>Architect & Founder:</span> <strong>Ali Ahmed</strong> &nbsp;|&nbsp; <span>Copyright-Secured by Doctor Token</span>
+  </div>
+
+  <h1>THE FUTURE OF <span class="accent">BIO-MINING</span> & <span class="violet-accent">HEALTHCARE</span> DEFI</h1>
+
+  <p class="hero-sub">
+    Secure blockchain healthcare protocols powered by decentralized miners. Earn guaranteed minimum allocations instantly when you start mining.
+  </p>
+
+  <div class="hero-btns">
+    <button class="btn btn-solid" style="padding:14px 34px" onclick="openModal('signup')">
+      ⚡ Start Mining Now
+    </button>
+    <button class="btn btn-outline" style="padding:14px 34px" onclick="scrollToSection('addresses')">
+      📜 View Protocol Addresses
+    </button>
+    <button id="heroVioletBtn" class="btn btn-violet" style="padding:14px 34px;display:none" onclick="openVioletModal()">
+      ⚡ Access Violet Vault
+    </button>
+  </div>
+</header>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num">$0.0847</span>
+    <span class="stat-label">DOCTOR Price (USD)</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">50.00 $DOC</span>
+    <span class="stat-label">Min. Starting Allocation</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">2.50 $DOC</span>
+    <span class="stat-label">Min. Block Reward</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1.48 GH/s</span>
+    <span class="stat-label">Global Hashrate</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num">1,000,000</span>
+    <span class="stat-label">Max Token Supply</span>
+  </div>
+</div>
+
+<!-- SECTION: PROTOCOL ADDRESSES (PRANTHY & VIOLET) -->
+<section id="addresses">
+  <div class="section-tag">Decentralized Infrastructure</div>
+  <h2 class="section-title">Verified Protocol & Ecosystem Addresses</h2>
+  <p class="section-desc">
+    Official on-chain smart contract addresses for Pranthy's core node and the Violet Protocol liquidity vault.
+  </p>
+
+  <div class="address-grid">
+    <!-- PRANTHY'S ADDRESS -->
+    <div class="address-card">
+      <div class="card-top">
+        <div class="card-name">Pranthy Ecosystem Core Node</div>
+        <span class="status-badge">PRANTHY NODE</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.5">
+        Official provider oracle and clinical verification node address for Pranthy.
+      </p>
+      <div class="code-box">
+        <span class="code-text" id="pranthyAddr">0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6</span>
+        <button class="copy-btn" onclick="copyText('0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6', this)">COPY</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted)">Network: <strong>Doctor Chain EVM</strong> &bull; Status: <strong style="color:var(--green)">100% Operational</strong></div>
+    </div>
+
+    <!-- THE VIOLET ADDRESS -->
+    <div class="address-card violet-card">
+      <div class="card-top">
+        <div class="card-name" style="color:var(--violet-bright)">Violet Protocol Treasury & Vault</div>
+        <span class="status-badge violet">VIOLET VAULT</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.5">
+        Dedicated liquidity reserve and high-yield vault address for Violet Protocol participants.
+      </p>
+      <div class="code-box" style="border-color:var(--border-violet)">
+        <span class="code-text" style="color:var(--violet-bright)" id="violetAddr">0x89F12A0b3456C19D40e4fA14917B4533C556D0B7</span>
+        <button class="copy-btn violet" onclick="copyText('0x89F12A0b3456C19D40e4fA14917B4533C556D0B7', this)">COPY</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted)">Network: <strong>Violet Bridge & Reserve</strong> &bull; Status: <strong style="color:var(--violet-bright)">Active</strong></div>
+    </div>
+
+    <!-- FOUNDER ALI AHMED GENESIS RESERVE -->
+    <div class="address-card">
+      <div class="card-top">
+        <div class="card-name">Ali Ahmed — Founder Reserve</div>
+        <span class="status-badge">GENESIS</span>
+      </div>
+      <p style="font-size:0.9rem;color:var(--muted);line-height:1.5">
+        Master architecture and governance reserve, copyright-secured by Doctor Token.
+      </p>
+      <div class="code-box">
+        <span class="code-text">0xAliAhmed7779910D0c701A03d3C98aB15a999DOC</span>
+        <button class="copy-btn" onclick="copyText('0xAliAhmed7779910D0c701A03d3C98aB15a999DOC', this)">COPY</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--muted)">Founder: <strong>Ali Ahmed</strong> &bull; Copyright © 2026 Doctor Token</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION: MINING PROCESS & RIG -->
+<section id="mining">
+  <div class="section-tag">Proof-of-Work Engine</div>
+  <h2 class="section-title">The Mining Process</h2>
+  <p class="section-desc">
+    The token will mine when you add your information. Every miner receives an instant minimum allocation of 50.00 $DOCTOR upon setup and 2.50 $DOCTOR minimum per block.
+  </p>
+
+  <div class="mining-box">
+    <div class="mining-controls">
+      <div>
+        <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:6px">MINER WORKER TAG</label>
+        <input type="text" id="minerWorkerInput" class="mining-input" value="DOC-RIG-ALIAHMED">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:6px">PAYOUT WALLET ADDRESS</label>
+        <input type="text" id="minerWalletInput" class="mining-input" value="0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.75rem;color:var(--muted);margin-bottom:6px">MINING THREADS</label>
+        <select id="minerThreadsInput" class="mining-input">
+          <option value="2">2 Threads</option>
+          <option value="4" selected>4 Threads</option>
+          <option value="8">8 Threads</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:flex-end">
+        <button id="toggleMineBtn" class="btn btn-solid" style="width:100%;padding:12px" onclick="toggleMiningRig()">
+          ▶ START MINING RIG
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Telemetry -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));gap:16px;margin:20px 0">
+      <div style="background:rgba(0,0,0,0.4);border:1px solid var(--border);padding:14px;text-align:center">
+        <div style="font-size:0.72rem;color:var(--muted)">DOCTOR BALANCE</div>
+        <div style="font-family:'Orbitron';font-size:1.3rem;color:var(--green);margin-top:4px" id="liveBalanceText">50.00 $DOC</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.4);border:1px solid var(--border);padding:14px;text-align:center">
+        <div style="font-size:0.72rem;color:var(--muted)">LIVE HASHRATE</div>
+        <div style="font-family:'Orbitron';font-size:1.3rem;color:#fff;margin-top:4px" id="liveHashrateText">0.00 MH/s</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.4);border:1px solid var(--border);padding:14px;text-align:center">
+        <div style="font-size:0.72rem;color:var(--muted)">VALID BLOCKS FOUND</div>
+        <div style="font-family:'Orbitron';font-size:1.3rem;color:var(--green);margin-top:4px" id="liveBlocksText">0</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.4);border:1px solid var(--border-violet);padding:14px;text-align:center">
+        <div style="font-size:0.72rem;color:var(--violet-bright)">VIOLET ALLOCATION</div>
+        <div style="font-family:'Orbitron';font-size:1.3rem;color:var(--violet-bright);margin-top:4px" id="violetStatusText">LOCKED</div>
+      </div>
+    </div>
+
+    <!-- Real-time Terminal Output -->
+    <div class="terminal-window" id="rigTerminal">
+      <div>[SYSTEM READY] Doctor Token bio-mining framework loaded.</div>
+      <div>[AUDIO TRACK] Audio module read.mp5 synchronized.</div>
+      <div>[ALLOCATION] Minimum Initial Allocation initialized at 50.00 $DOCTOR.</div>
+      <div>[PRANTHY NODE] Oracle linked to 0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6.</div>
+      <div>[VIOLET PROTOCOL] Vault handshake active: 0x89F12A0b3456C19D40e4fA14917B4533C556D0B7.</div>
+      <div style="color:var(--green)">[STANDBY] Add your information above and click 'START MINING RIG' to begin Proof-of-Work.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="logo-box">
+      <div class="logo-badge">+</div>
+      <div class="logo-title">DOCTOR<span>TOKEN</span></div>
+    </div>
+    <p style="font-family:'Share Tech Mono';font-size:0.82rem;color:var(--muted);margin-top:6px">
+      Copyright © 2026 <strong>Doctor Token</strong>. All Rights Reserved.
+      <br>
+      Founder & Chief Architect: <strong>Ali Ahmed</strong> &bull; Audio System: <strong>read.mp5</strong>
+    </p>
+  </div>
+  <div style="display:flex;gap:20px">
+    <a href="#addresses" style="color:var(--muted);text-decoration:none;font-size:0.85rem">Pranthy Address</a>
+    <a href="#addresses" style="color:var(--muted);text-decoration:none;font-size:0.85rem">Violet Address</a>
+    <a href="read.mp5" target="_blank" style="color:var(--muted);text-decoration:none;font-size:0.85rem">read.mp5 Audio</a>
+  </div>
+</footer>
+
+<!-- AUTH MODAL WITH CAPTCHA -->
+<div class="modal-overlay" id="authModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div style="font-family:'Orbitron';font-size:1.3rem;font-weight:900;color:#fff">DOCTOR TOKEN</div>
+    <div style="font-size:0.8rem;color:var(--muted);margin-top:4px">Founder: Ali Ahmed &bull; Miner Authentication</div>
+
+    <div class="tab-switcher">
+      <button class="tab-btn active" id="tab-login" onclick="switchModalTab('login')">Sign In</button>
+      <button class="tab-btn" id="tab-signup" onclick="switchModalTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+    <div id="form-login">
+      <div class="form-group">
+        <label>Email or Username</label>
+        <input type="text" id="loginUser" placeholder="miner@doctortoken.io">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="••••••••••••">
+      </div>
+
+      <!-- CAPTCHA -->
+      <div class="captcha-box">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--green);font-family:'Share Tech Mono'">
+          <span>HUMAN CAPTCHA VERIFICATION</span>
+          <span style="cursor:pointer;text-decoration:underline" onclick="generateCaptcha()">↻ Refresh</span>
+        </div>
+        <div class="captcha-row">
+          <div class="captcha-badge" id="captchaChallenge">24 + 16</div>
+          <input type="text" id="captchaAnswer" class="mining-input" placeholder="Answer" style="flex:1">
+        </div>
+      </div>
+
+      <button class="btn btn-solid" style="width:100%;padding:14px;font-size:0.82rem;margin-top:8px" onclick="submitAuth('login')">Sign In & Unlock Rig</button>
+    </div>
+
+    <!-- SIGN UP FORM (NO WALLET INPUT REQUIRED) -->
+    <div id="form-signup" style="display:none">
+      <div class="form-group">
+        <label>Full Miner Username</label>
+        <input type="text" id="signupUser" placeholder="e.g. SatoshiMiner">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="miner@doctortoken.io">
+      </div>
+
+      <!-- AUTO-GENERATED WALLET NOTICE -->
+      <div style="background:rgba(0,255,136,0.06);border:1px dashed var(--border);padding:10px 14px;margin-bottom:14px">
+        <div style="font-family:'Share Tech Mono';font-size:0.72rem;color:var(--green)">
+          🔐 AUTO-GENERATED BIO-WALLET:
+        </div>
+        <div style="font-size:0.8rem;color:var(--text);margin-top:4px">
+          A secure on-chain wallet will be generated automatically for your account. You do not need to enter any wallet address!
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signupPass" placeholder="Min. 6 characters">
+      </div>
+
+      <!-- CAPTCHA -->
+      <div class="captcha-box">
+        <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--green);font-family:'Share Tech Mono'">
+          <span>HUMAN CAPTCHA VERIFICATION</span>
+          <span style="cursor:pointer;text-decoration:underline" onclick="generateCaptcha()">↻ Refresh</span>
+        </div>
+        <div class="captcha-row">
+          <div class="captcha-badge" id="captchaChallengeSignup">24 + 16</div>
+          <input type="text" id="captchaAnswerSignup" class="mining-input" placeholder="Answer" style="flex:1">
+        </div>
+      </div>
+
+      <div style="font-size:0.75rem;color:var(--green);font-family:'Share Tech Mono';margin-bottom:12px">
+        ✔ Includes minimum initial allocation of 50.00 $DOCTOR upon signing up!
+      </div>
+
+      <button class="btn btn-solid" style="width:100%;padding:12px" onclick="submitAuth('signup')">Create Miner Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- THE VIOLET MODAL (ACCESSIBLE VIA VIOLET BUTTON) -->
+<div class="modal-overlay" id="violetModal">
+  <div class="modal modal-violet">
+    <button class="modal-close" onclick="closeVioletModal()">✕</button>
+    <div style="font-family:'Orbitron';font-size:1.3rem;font-weight:900;color:var(--violet-bright)">⚡ VIOLET PROTOCOL VAULT</div>
+    <div style="font-size:0.8rem;color:#d8b4fe;margin-top:4px">Exclusive High-Yield Reserve for Doctor Token</div>
+
+    <div class="code-box" style="border-color:var(--border-violet);margin:16px 0">
+      <span class="code-text" style="color:var(--violet-bright)">0x89F12A0b3456C19D40e4fA14917B4533C556D0B7</span>
+      <button class="copy-btn violet" onclick="copyText('0x89F12A0b3456C19D40e4fA14917B4533C556D0B7', this)">COPY</button>
+    </div>
+
+    <p style="font-size:0.88rem;color:#e9d5ff;line-height:1.6;margin-bottom:16px">
+      Welcome to the Violet Vault. Authenticated miners unlock guaranteed liquidity backing and special reserve distribution.
+    </p>
+
+    <div style="background:rgba(168,85,247,0.12);border:1px solid var(--border-violet);padding:14px;margin-bottom:18px">
+      <div style="font-family:'Share Tech Mono';font-size:0.78rem;color:var(--violet-bright)">ELIGIBLE BONUS ALLOCATION:</div>
+      <div style="font-family:'Orbitron';font-size:1.3rem;color:#fff;margin-top:4px">+250.00 $DOCTOR Grant</div>
+    </div>
+
+    <button id="claimVioletBtnStandalone" class="btn btn-violet visible" style="width:100%;padding:14px;justify-content:center" onclick="claimVioletBonus()">
+      ⚡ Claim +250 $DOCTOR Violet Grant
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastBox">
+  <span id="toastMsg">Notification</span>
+</div>
+
+<script>
+  let captchaSolution = 40;
+  let isMining = false;
+  let balance = 50.00; // Minimum Initial Allocation
+  let blocksFound = 0;
+  let minerInterval = null;
+  let isLoggedIn = false;
+  let sfxEnabled = true;
+  let isVoiceNarrating = false;
+
+  // --- WEB AUDIO SYNTHESIZER (CYBER SOUND FX) ---
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+
+  function initAudioCtx() {
+    if (!audioCtx) {
+      audioCtx = new AudioContext();
+    }
+  }
+
+  function playSynthSound(type) {
+    if (!sfxEnabled) return;
+    try {
+      initAudioCtx();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      const now = audioCtx.currentTime;
+      if (type === 'click') {
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(800, now + 0.05);
+        gain.gain.setValueAtTime(0.2, now);
+        gain.gain.linearRampToValueAtTime(0.01, now + 0.05);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } else if (type === 'block') {
+        // Glorious chime for valid block mined
+        osc.frequency.setValueAtTime(523.25, now); // C5
+        osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+        osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+        osc.frequency.setValueAtTime(1046.50, now + 0.24); // C6
+        gain.gain.setValueAtTime(0.3, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      } else if (type === 'violet') {
+        // Deep purple resonance chime
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.3);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      }
+    } catch(e) {}
+  }
+
+  // --- AUDIO PLAYBACK (read.mp5) ---
+  const audioEl = document.getElementById('mainAudio');
+  const visEl = document.getElementById('audioVisualizer');
+  const playBtn = document.getElementById('playAudioBtn');
+
+  function toggleAudioPlayback() {
+    initAudioCtx();
+    if (audioEl.paused) {
+      audioEl.play().then(() => {
+        visEl.classList.add('playing');
+        playBtn.textContent = '⏸ Pause read.mp5';
+        playBtn.classList.add('active');
+        showToast('Playing read.mp5 audio track');
+      }).catch(err => {
+        // Fallback: If browser blocks or file format needs decode, trigger speech narrator
+        toggleAiVoiceNarration();
+      });
+    } else {
+      audioEl.pause();
+      visEl.classList.remove('playing');
+      playBtn.textContent = '▶ Play read.mp5';
+      playBtn.classList.remove('active');
+    }
+  }
+
+  function changeVolume(val) {
+    audioEl.volume = parseFloat(val);
+  }
+
+  function toggleSoundFX() {
+    sfxEnabled = !sfxEnabled;
+    const btn = document.getElementById('sfxToggleBtn');
+    if (sfxEnabled) {
+      btn.textContent = '🔔 Sound FX: ON';
+      btn.classList.add('active');
+      playSynthSound('click');
+      showToast('Sound Effects Enabled');
+    } else {
+      btn.textContent = '🔕 Sound FX: OFF';
+      btn.classList.remove('active');
+      showToast('Sound Effects Muted');
+    }
+  }
+
+  // AI Voice Reader
+  function toggleAiVoiceNarration() {
+    if ('speechSynthesis' in window) {
+      if (isVoiceNarrating) {
+        window.speechSynthesis.cancel();
+        isVoiceNarrating = false;
+        document.getElementById('aiVoiceBtn').textContent = '🗣 AI Voice Narrator';
+        document.getElementById('aiVoiceBtn').classList.remove('active');
+        showToast('AI Voice Narrator stopped');
+      } else {
+        const text = "Welcome to Doctor Token, founded by Ali Ahmed. The decentralized healthcare verification and bio mining protocol. Official Pranthy node address is 0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6. Violet Protocol vault address is 0x89F12A0b3456C19D40e4fA14917B4533C556D0B7. Minimum initial mining allocation is 50 Doctor Tokens.";
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.05;
+        utterance.onend = () => {
+          isVoiceNarrating = false;
+          document.getElementById('aiVoiceBtn').textContent = '🗣 AI Voice Narrator';
+          document.getElementById('aiVoiceBtn').classList.remove('active');
+        };
+        window.speechSynthesis.speak(utterance);
+        isVoiceNarrating = true;
+        document.getElementById('aiVoiceBtn').textContent = '⏹ Stop Narrator';
+        document.getElementById('aiVoiceBtn').classList.add('active');
+        showToast('AI Voice Narrator reading Doctor Token protocol');
+      }
+    } else {
+      alert("Text to speech is not supported in this browser.");
+    }
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toastBox');
+    const msgEl = document.getElementById('toastMsg');
+    msgEl.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 3000);
+  }
+
+  // --- CAPTCHA GENERATION & VALIDATION ---
+  function generateCaptcha() {
+    playSynthSound('click');
+    const a = Math.floor(Math.random() * 40) + 10;
+    const b = Math.floor(Math.random() * 20) + 5;
+    captchaSolution = a + b;
+    const challengeText = a + " + " + b;
+    document.getElementById('captchaChallenge').textContent = challengeText;
+    document.getElementById('captchaChallengeSignup').textContent = challengeText;
+  }
+
+  function openModal(tab) {
+    playSynthSound('click');
+    document.getElementById('authModal').classList.add('open');
+    switchModalTab(tab);
+    generateCaptcha();
+  }
+
+  function closeModal() {
+    playSynthSound('click');
+    document.getElementById('authModal').classList.remove('open');
+  }
+
+  function openVioletModal() {
+    playSynthSound('violet');
+    document.getElementById('violetModal').classList.add('open');
+  }
+
+  function closeVioletModal() {
+    playSynthSound('click');
+    document.getElementById('violetModal').classList.remove('open');
+  }
+
+  function switchModalTab(tab) {
+    playSynthSound('click');
+    document.getElementById('tab-login').classList.remove('active');
+    document.getElementById('tab-signup').classList.remove('active');
+    document.getElementById('form-login').style.display = 'none';
+    document.getElementById('form-signup').style.display = 'none';
+    document.getElementById('tab-' + tab).classList.add('active');
+    document.getElementById('form-' + tab).style.display = 'block';
+  }
+
+  function submitAuth(type) {
+    const ans = type === 'login' 
+      ? parseInt(document.getElementById('captchaAnswer').value) 
+      : parseInt(document.getElementById('captchaAnswerSignup').value);
+
+    if (ans !== captchaSolution) {
+      alert("CAPTCHA verification incorrect. Please solve the calculation.");
+      generateCaptcha();
+      return;
+    }
+
+    const username = type === 'login' 
+      ? (document.getElementById('loginUser').value || 'DrCryptoMiner')
+      : (document.getElementById('signupUser').value || 'AliMiner');
+
+    isLoggedIn = true;
+    closeModal();
+    playSynthSound('violet');
+
+    // Show the prominent Violet Button on the website after login!
+    document.getElementById('navVioletBtn').classList.add('visible');
+    document.getElementById('heroVioletBtn').style.display = 'inline-flex';
+    document.getElementById('unauthNav').style.display = 'none';
+    document.getElementById('authNav').style.display = 'flex';
+    document.getElementById('userDisplay').textContent = 'MINER: ' + username;
+    document.getElementById('violetStatusText').textContent = 'UNLOCKED';
+    document.getElementById('violetStatusText').style.color = '#c084fc';
+
+    logRig("[AUTH SUCCESS] Logged in as " + username + ". Violet Button activated!", "green");
+    logRig("[VIOLET ACCESS] Click the glowing Violet Button to claim +250 $DOCTOR.", "violet");
+    showToast("Welcome " + username + "! Violet Button Unlocked.");
+  }
+
+  function logoutMiner() {
+    playSynthSound('click');
+    isLoggedIn = false;
+    document.getElementById('navVioletBtn').classList.remove('visible');
+    document.getElementById('heroVioletBtn').style.display = 'none';
+    document.getElementById('unauthNav').style.display = 'flex';
+    document.getElementById('authNav').style.display = 'none';
+    document.getElementById('violetStatusText').textContent = 'LOCKED';
+    document.getElementById('violetStatusText').style.color = 'var(--muted)';
+    showToast("Signed out.");
+  }
+
+  function claimVioletBonus() {
+    playSynthSound('violet');
+    balance += 250.00;
+    document.getElementById('liveBalanceText').textContent = balance.toFixed(2) + ' $DOC';
+    document.getElementById('claimVioletBtnStandalone').textContent = '✔ ALLOCATION CLAIMED (+250 $DOC)';
+    document.getElementById('claimVioletBtnStandalone').disabled = true;
+    logRig("[VIOLET PROTOCOL] Claimed +250.00 $DOCTOR bonus from Violet Vault (0x89F12A0b3456C19D40e4fA14917B4533C556D0B7)!", "violet");
+    showToast("+250.00 $DOCTOR Violet Grant Claimed!");
+  }
+
+  function copyText(txt, btn) {
+    playSynthSound('click');
+    navigator.clipboard.writeText(txt).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'COPIED!';
+      btn.style.background = '#00ff88';
+      btn.style.color = '#000';
+      showToast('Address Copied to Clipboard!');
+      setTimeout(() => { 
+        btn.innerText = orig;
+        btn.style.background = '';
+        btn.style.color = '';
+      }, 2000);
+    });
+  }
+
+  function scrollToSection(id) {
+    playSynthSound('click');
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function logRig(msg, color) {
+    const term = document.getElementById('rigTerminal');
+    const line = document.createElement('div');
+    const time = new Date().toLocaleTimeString();
+    if (color === 'green') line.style.color = '#00ff88';
+    if (color === 'violet') line.style.color = '#c084fc';
+    line.textContent = "[" + time + "] " + msg;
+    term.appendChild(line);
+    term.scrollTop = term.scrollHeight;
+  }
+
+  async function toggleMiningRig() {
+    playSynthSound('click');
+    const btn = document.getElementById('toggleMineBtn');
+    if (!isMining) {
+      isMining = true;
+      btn.textContent = '⏹ PAUSE MINING RIG';
+      btn.style.background = '#ff5f56';
+      btn.style.borderColor = '#ff5f56';
+      btn.style.color = '#fff';
+
+      const worker = document.getElementById('minerWorkerInput').value;
+      const wallet = document.getElementById('minerWalletInput').value;
+      const threads = document.getElementById('minerThreadsInput').value;
+
+      logRig("Initializing Proof-of-Work engine for worker [" + worker + "] across " + threads + " threads...", "green");
+      logRig("Payout address bound to: " + wallet, "green");
+      showToast("Bio-Mining Rig Started!");
+
+      minerInterval = setInterval(async () => {
+        if (!isMining) return;
+        const hr = (Math.random() * 15 + 118.4).toFixed(2);
+        document.getElementById('liveHashrateText').textContent = hr + ' MH/s';
+
+        const nonce = Math.floor(Math.random() * 90000000) + 1000000;
+        logRig("Searching Nonce #" + nonce + " | Difficulty: 00 | Worker: " + worker);
+
+        // Found block share
+        if (Math.random() < 0.4) {
+          blocksFound++;
+          balance += 2.50; // Minimum block reward
+          playSynthSound('block');
+          document.getElementById('liveBlocksText').textContent = blocksFound;
+          document.getElementById('liveBalanceText').textContent = balance.toFixed(2) + ' $DOC';
+          logRig("✔ [BLOCK FOUND] Nonce #" + nonce + " verified on Doctor Chain! Rewarded +2.50 $DOCTOR.", "green");
+          showToast("Block Mined! +2.50 $DOCTOR");
+        }
+      }, 1400);
+
+    } else {
+      isMining = false;
+      clearInterval(minerInterval);
+      btn.textContent = '▶ START MINING RIG';
+      btn.style.background = 'var(--green)';
+      btn.style.borderColor = 'var(--green)';
+      btn.style.color = '#020a06';
+      document.getElementById('liveHashrateText').textContent = '0.00 MH/s';
+      logRig("Mining rig safely paused.");
+      showToast("Bio-Mining Rig Paused.");
+    }
+  }
+
+  // Init
+  generateCaptcha();
+</script>
+</body>
+</html>

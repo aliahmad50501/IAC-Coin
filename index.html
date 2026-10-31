@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Token ($DOCTOR) — Healthcare Bio-Mining & DeFi Protocol</title>
+  <meta name="description" content="Doctor Token ($DOCTOR), founded by Ali Ahmed. Decentralized medical verification, algorithmic Proof-of-Work bio-mining, and Violet Protocol liquidity.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- SOUND ASSET EMBED: read.mp5 -->
+  <audio id="mainAudio" preload="auto">
+    <source src="{{ url_for('get_read_mp5') }}" type="audio/mpeg">
+    <source src="/read.mp5" type="audio/mpeg">
+    <source src="{{ url_for('static', filename='audio/read.mp5') }}" type="audio/mpeg">
+  </audio>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="tick-item">$DOCTOR <span class="tick-up">▲ +14.2%</span> — $0.0847</span>
+      <span class="tick-item">PRANTHY NODE: 0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6</span>
+      <span class="tick-item">VIOLET VAULT: 0x89F12A0b3456C19D40e4fA14917B4533C556D0B7</span>
+      <span class="tick-item">GLOBAL HASHRATE: 1.48 GH/s</span>
+      <span class="tick-item">MIN. ALLOCATION: 50.00 $DOC</span>
+      <span class="tick-item">MIN. REWARD: 2.50 $DOC</span>
+      <span class="tick-item">$DOCTOR <span class="tick-up">▲ +14.2%</span> — $0.0847</span>
+      <span class="tick-item">PRANTHY NODE: 0x71C4B82A96f4e1950dE51A4D4C5e2c56a8F128e6</span>
+    </div>
+  </div>
+
+  <!-- AUDIO TOOLBAR -->
+  <div class="audio-bar">
+    <div class="audio-info">
+      <div class="audio-visualizer" id="audioVisualizer">
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+      </div>
+      <div class="audio-label">
+        <span>AUDIO GUIDE:</span>
+        <strong id="audioTrackName">read.mp5 (Doctor Token Bio-Protocol)</strong>
+      </div>
+    </div>
+
+    <div class="audio-actions">
+      <button class="audio-btn" id="playAudioBtn" onclick="toggleAudioPlayback()">
+        ▶ Play read.mp5
+      </button>
+      <button class="audio-btn" id="aiVoiceBtn" onclick="toggleAiVoiceNarration()">
+        🗣 Voice Narrator
+      </button>
+      <button class="audio-btn active" id="sfxToggleBtn" onclick="toggleSoundFX()">
+        🔔 Sound FX: ON
+      </button>
+      <span style="font-family:'Space Grotesk';font-size:0.75rem;color:var(--text-muted)">VOL:</span>
+      <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="0.7" style="width:70px;accent-color:var(--primary);cursor:pointer" oninput="changeVolume(this.value)">
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="/" class="logo-wrapper">
+      <div class="logo-icon">+</div>
+      <div class="logo-text">DOCTOR<span>TOKEN</span></div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#addresses">Addresses</a></li>
+      <li><a href="#mining-process">Mining Process</a></li>
+      <li><a href="#simulator">Simulator</a></li>
+      <li><a href="#tokenomics">Tokenomics</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+    </ul>
+
+    <div class="nav-btns">
+      {% if user %}
+        <a href="/dashboard" class="btn btn-outline">Dashboard</a>
+        <!-- The Violet Button after login -->
+        <button class="btn btn-violet" onclick="openVioletModal()">
+          <span>⚡ Violet Vault</span>
+        </button>
+        <button class="btn btn-outline" style="border-color:#ef4444;color:#dc2626" onclick="handleLogout()">Logout</button>
+      {% else %}
+        <button class="btn btn-outline" onclick="openModal('login')">Sign In</button>
+        <button class="btn btn-solid" onclick="openModal('signup')">Sign Up</button>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <div class="hero-glow"></div>
+    
+    <div class="badge">BIO-MINING & HEALTHCARE DEFI NETWORK LIVE</div>
+
+    <h1>
+      Decentralized <span class="accent">Healthcare Verification</span> & <span class="violet-accent">Bio-Mining</span> Engine
+    </h1>
+
+    <p class="hero-sub">
+      Empowering algorithmic Proof-of-Work node distribution, clinical record oracle timestamping, and cross-chain healthcare liquidity. Start mining with an instant 50.00 $DOCTOR minimum allocation.
+    </p>
+
+    <div class="hero-btns">
+      {% if user %}
+        <a href="/dashboard" class="btn btn-solid btn-lg">
+          🚀 Open Mining Cockpit
+        </a>
+        <button class="btn btn-violet btn-lg" onclick="openVioletModal()">
+          ⚡ Access Violet Protocol
+        </button>
+      {% else %}
+        <button class="btn btn-solid btn-lg" onclick="openModal('signup')">
+          ⚡ Start Mining Now
+        </button>
+        <a href="#about" class="btn btn-outline btn-lg">
+          Explore Protocol
+        </a>
+      {% endif %}
+    </div>
+  </header>
+
+  <!-- PROTOCOL STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">$0.0847</span>
+      <span class="stat-label">DOCTOR Index Price</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">1.48 GH/s</span>
+      <span class="stat-label">Global Hashrate</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">{{ min_allocation }} $DOC</span>
+      <span class="stat-label">Min. Starting Allocation</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">{{ min_reward }} $DOC</span>
+      <span class="stat-label">Min. Block Reward</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">1,000,000</span>
+      <span class="stat-label">Hard-Capped Max Supply</span>
+    </div>
+  </div>
+
+  <!-- SECTION: ABOUT DOCTOR TOKEN -->
+  <section id="about">
+    <div class="section-tag">Protocol Architecture</div>
+    <h2 class="section-title">About Doctor Token ($DOCTOR)</h2>
+    <p class="section-desc">
+      Doctor Token unites cryptographic Proof-of-Work consensus with decentralized healthcare record validation and institutional clinical DeFi liquidity.
+    </p>
+
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="about-icon">🔬</div>
+        <div class="about-title">Bio-Computational Mining</div>
+        <p class="about-desc">
+          Validators run optimized SHA-256 Proof-of-Work algorithms that secure decentralized network telemetry and medical record hashes while earning algorithmic block rewards.
+        </p>
+      </div>
+
+      <div class="about-card">
+        <div class="about-icon">🏥</div>
+        <div class="about-title">Pranthy Healthcare Oracle</div>
+        <p class="about-desc">
+          Directly anchored to Pranthy's core node relay, enabling high-throughput clinical verification, health service micro-payments, and decentralized identity attestation.
+        </p>
+      </div>
+
+      <div class="about-card" style="border-color:var(--violet-border)">
+        <div class="about-icon" style="background:var(--violet-subtle);color:var(--violet)">⚡</div>
+        <div class="about-title" style="color:var(--violet)">Violet Protocol Liquidity</div>
+        <p class="about-desc">
+          Authenticated node operators unlock the dedicated Violet Vault liquidity reserve, providing high-yield staking boosts, multi-chain bridge access, and reserve grants.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: OFFICIAL VERIFIED PROTOCOL ADDRESSES (PRANTHY & VIOLET) -->
+  <section id="addresses">
+    <div class="section-tag">Decentralized Infrastructure</div>
+    <h2 class="section-title">Verified Protocol & Ecosystem Addresses</h2>
+    <p class="section-desc">
+      Official on-chain smart contract addresses for Pranthy's core node, the Violet Protocol Treasury, and governance vaults.
+    </p>
+
+    <div class="addresses-grid">
+      <!-- PRANTHY'S ADDRESS CARD -->
+      <div class="address-card">
+        <div class="card-header-badge">
+          <div class="card-entity-title">Pranthy Ecosystem Core Node</div>
+          <span class="status-pill">VERIFIED NODE</span>
+        </div>
+        <p class="address-desc">
+          Official smart contract and healthcare provider oracle relay for Pranthy. Routes decentralized clinical records and mining stake validations.
+        </p>
+        <div class="address-box">
+          <span class="address-code" id="addr-pranthy">{{ pranthy_address }}</span>
+          <button class="copy-btn" onclick="copyAddress('{{ pranthy_address }}', this)">COPY</button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600">
+          Network: <strong>Doctor Chain EVM / Layer 1</strong> &bull; Status: <span style="color:var(--primary);font-weight:800">100% Operational</span>
+        </div>
+      </div>
+
+      <!-- THE VIOLET ADDRESS CARD -->
+      <div class="address-card card-violet-border">
+        <div class="card-header-badge">
+          <div class="card-entity-title" style="color:var(--violet)">Violet Protocol Treasury & Vault</div>
+          <span class="status-pill violet-status">VIOLET VAULT</span>
+        </div>
+        <p class="address-desc">
+          Multi-chain liquidity reserve, staking yield booster, and token vault backing the Violet Protocol. Gives authenticated miners exclusive access.
+        </p>
+        <div class="address-box" style="border-color:var(--violet-border)">
+          <span class="address-code violet-code" id="addr-violet">{{ violet_address }}</span>
+          <button class="copy-btn copy-violet" onclick="copyAddress('{{ violet_address }}', this)">COPY</button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600">
+          Network: <strong>Doctor-Violet Liquidity Bridge</strong> &bull; Status: <span style="color:var(--violet);font-weight:800">Active Reserve</span>
+        </div>
+      </div>
+
+      <!-- FOUNDER ALI AHMED GENESIS RESERVE -->
+      <div class="address-card">
+        <div class="card-header-badge">
+          <div class="card-entity-title">Founder Governance Multi-Sig</div>
+          <span class="status-pill">GOVERNANCE</span>
+        </div>
+        <p class="address-desc">
+          Protocol architecture and genesis governance vault founded and architected by Ali Ahmed.
+        </p>
+        <div class="address-box">
+          <span class="address-code" id="addr-founder">{{ founder_address }}</span>
+          <button class="copy-btn" onclick="copyAddress('{{ founder_address }}', this)">COPY</button>
+        </div>
+        <div style="font-size:0.82rem;color:var(--text-muted);font-weight:600">
+          Governance: <strong>Multi-Signature Core</strong> &bull; Network: <strong>Genesis Mainnet</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: MINING PROCESS -->
+  <section id="mining-process">
+    <div class="section-tag">Proof of Healthcare Work</div>
+    <h2 class="section-title">The Mining Process</h2>
+    <p class="section-desc">
+      The token begins mining dynamically as soon as you add your miner information. Every miner is guaranteed an instant minimum allocation upon activation.
+    </p>
+
+    <div class="mining-steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <div class="step-title">Add Miner Profile</div>
+        <p class="step-desc">
+          Register your Worker ID and hardware threading intensity. Your secure on-chain wallet is automatically generated and linked.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-title">Instant Minimum Allocation</div>
+        <p class="step-desc">
+          As soon as your information is registered, your account is immediately credited with a <strong>minimum starting allocation of 50.00 $DOCTOR</strong>.
+        </p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-title">Proof-of-Work Hashing</div>
+        <p class="step-desc">
+          The browser-integrated SHA-256 bio-engine processes blocks. Each verified nonce yields a <strong>minimum block reward of 2.50 $DOCTOR</strong>.
+        </p>
+      </div>
+
+      <div class="step-card" style="border-color:var(--violet-border)">
+        <div class="step-num" style="color:var(--violet)">04</div>
+        <div class="step-title" style="color:var(--violet)">Violet Vault Rewards</div>
+        <p class="step-desc">
+          Logged-in miners unlock the glowing <strong>Violet Button</strong> to claim dedicated liquidity pool bonuses and high-yield staking.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: MINING SIMULATOR -->
+  <section id="simulator">
+    <div class="section-tag">Interactive Calculator</div>
+    <h2 class="section-title">Calculate Your Mining Earnings</h2>
+    <p class="section-desc">
+      Adjust your hashrate and Doctor Token price to estimate your real-time daily, monthly, and yearly revenue.
+    </p>
+
+    <div class="simulator">
+      <div class="sim-header">
+        <div class="sim-dots">
+          <span class="dot-r"></span>
+          <span class="dot-y"></span>
+          <span class="dot-g"></span>
+        </div>
+        <span>Doctor Chain Bio-Miner Simulator — Live Metrics</span>
+      </div>
+      <div class="sim-body">
+        <div>
+          <div class="form-group">
+            <label>Hardware Hashrate (MH/s)</label>
+            <input type="range" id="hashrate" min="10" max="600" value="125" style="width:100%;accent-color:var(--primary);background:transparent;height:6px;cursor:pointer" oninput="calcMine()">
+            <div style="font-family:'Space Grotesk';color:var(--primary);margin-top:8px;font-size:1.1rem;font-weight:800" id="hrDisplay">125 MH/s</div>
+          </div>
+
+          <div class="form-group" style="margin-top:24px">
+            <label>Doctor Token Market Price (USD)</label>
+            <input type="range" id="tprice" min="0.01" max="1.50" step="0.01" value="0.0847" style="width:100%;accent-color:var(--primary);background:transparent;height:6px;cursor:pointer" oninput="calcMine()">
+            <div style="font-family:'Space Grotesk';color:var(--primary);margin-top:8px;font-size:1.1rem;font-weight:800" id="priceDisplay">$0.0847</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sim-metric">
+            <div class="sim-metric-label">Daily Est. Rewards</div>
+            <div class="sim-metric-val" id="daily">2.68 $DOC</div>
+          </div>
+          <div class="sim-metric" style="margin-top:16px">
+            <div class="sim-metric-label">Monthly Est. Earnings</div>
+            <div class="sim-metric-val" id="monthly">80.4 $DOC</div>
+          </div>
+          <div class="sim-metric" style="margin-top:16px">
+            <div class="sim-metric-label">Estimated USD / Month</div>
+            <div class="sim-metric-val" id="usd">$6.81</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: TOKENOMICS -->
+  <section id="tokenomics">
+    <div class="section-tag">Economics & Allocations</div>
+    <h2 class="section-title">Tokenomics & Genesis Allocation</h2>
+    <p class="section-desc">
+      Hard-capped supply of 1,000,000 $DOCTOR designed for long-term deflationary sustainability and healthcare incentives.
+    </p>
+
+    <div class="mining-steps">
+      <div class="step-card">
+        <div style="font-family:'Space Grotesk';font-size:1.6rem;font-weight:800;color:var(--primary)">75%</div>
+        <div class="step-title">Proof-of-Work Mining</div>
+        <p class="step-desc">750,000 $DOCTOR distributed over 10 years to active decentralized node miners.</p>
+      </div>
+
+      <div class="step-card">
+        <div style="font-family:'Space Grotesk';font-size:1.6rem;font-weight:800;color:#0284c7">10%</div>
+        <div class="step-title">Protocol Development Reserve</div>
+        <p class="step-desc">3-year vesting schedule with 1-year cliff, dedicated to protocol evolution.</p>
+      </div>
+
+      <div class="step-card" style="border-color:var(--violet-border)">
+        <div style="font-family:'Space Grotesk';font-size:1.6rem;font-weight:800;color:var(--violet)">10%</div>
+        <div class="step-title">Violet Protocol Vault</div>
+        <p class="step-desc">100,000 $DOCTOR locked in the Violet Treasury for liquidity pools and staking boosts.</p>
+      </div>
+
+      <div class="step-card">
+        <div style="font-family:'Space Grotesk';font-size:1.6rem;font-weight:800;color:#d97706">5%</div>
+        <div class="step-title">Pranthy Node Liquidity</div>
+        <p class="step-desc">Initial decentralized exchange liquidity and healthcare oracle operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION: ROADMAP -->
+  <section id="roadmap">
+    <div class="section-tag">Strategic Milestones</div>
+    <h2 class="section-title">Protocol Roadmap</h2>
+    <p class="section-desc">
+      Our systematic rollout timeline from genesis mining launch to global clinical settlement rails.
+    </p>
+
+    <div class="roadmap-timeline">
+      <div class="roadmap-card">
+        <span class="roadmap-badge complete">Phase 1 — Complete</span>
+        <div class="roadmap-title">Genesis Protocol Launch</div>
+        <p class="about-desc">Smart contract verification, PoW SHA-256 mining pool genesis, and Uniswap liquidity setup.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-badge complete">Phase 2 — Complete</span>
+        <div class="roadmap-title">Bio-Miner Cockpit 2.0</div>
+        <p class="about-desc">Interactive web dashboard, dynamic difficulty targets, telemetry tracking, and CertiK audit review.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-badge in-progress">Phase 3 — In Progress</span>
+        <div class="roadmap-title">Pranthy & Violet Bridge</div>
+        <p class="about-desc">Cross-chain bridging, Violet Vault staking integration, and clinical oracle telemetry relay deployment.</p>
+      </div>
+
+      <div class="roadmap-card">
+        <span class="roadmap-badge future">Phase 4 — Upcoming</span>
+        <div class="roadmap-title">Global Healthcare Settlement</div>
+        <p class="about-desc">Integration with participating healthcare clinics and institutional patient data verification standards.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="logo-wrapper">
+          <div class="logo-icon">+</div>
+          <div class="logo-text">DOCTOR<span>TOKEN</span></div>
+        </div>
+        <p class="copyright-text" style="margin-top:12px">
+          Copyright © 2026 <strong>Doctor Token</strong>. All Rights Reserved.
+          <br>
+          Founder & Chief Protocol Architect: <strong>Ali Ahmed</strong>
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#addresses">Addresses</a>
+        <a href="#mining-process">Mining Process</a>
+        <a href="#simulator">Simulator</a>
+        <a href="#roadmap">Roadmap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL (SIGN IN / SIGN UP WITH CAPTCHA) -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-title">DOCTOR TOKEN</div>
+      <div class="modal-sub">Miner Authentication Portal</div>
+
+      <div class="tab-switcher">
+        <button class="tab-btn active" id="tab-login" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn" id="tab-signup" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="form-login" class="form-tab" onsubmit="handleLogin(event)">
+        <div id="login-feedback" class="feedback-msg"></div>
+
+        <div class="form-group">
+          <label>Email or Username</label>
+          <input type="text" id="login-identity" placeholder="miner@doctortoken.io" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="••••••••••••" required>
+        </div>
+
+        <!-- CAPTCHA VERIFICATION -->
+        <div class="captcha-container">
+          <div class="captcha-header">
+            <span class="captcha-label">HUMAN VERIFICATION CAPTCHA</span>
+            <button type="button" class="captcha-refresh" onclick="loadCaptcha()">↻ Refresh</button>
+          </div>
+          <div class="captcha-challenge-row">
+            <div class="captcha-badge" id="captcha-badge-login">--</div>
+            <input type="hidden" id="captcha-token-login">
+            <input type="text" id="login-captcha-answer" class="captcha-input" placeholder="Enter answer" required>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-solid" style="width:100%;padding:14px;font-size:0.9rem">
+          Sign In to Mining Rig
+        </button>
+      </form>
+
+      <!-- SIGN UP FORM -->
+      <form id="form-signup" class="form-tab" style="display:none" onsubmit="handleSignup(event)">
+        <div id="signup-feedback" class="feedback-msg"></div>
+
+        <div class="form-group">
+          <label>Miner Username</label>
+          <input type="text" id="signup-username" placeholder="e.g. SatoshiMiner" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="signup-email" placeholder="miner@doctortoken.io" required>
+        </div>
+
+        <!-- AUTO-GENERATED WALLET NOTICE -->
+        <div style="background:#ecfdf5;border:1px dashed var(--primary-border);border-radius:6px;padding:12px 14px;margin-bottom:16px">
+          <div style="font-family:'Space Grotesk';font-size:0.8rem;color:var(--primary);font-weight:800">
+            🔐 AUTO-GENERATED BIO-WALLET:
+          </div>
+          <div style="font-size:0.85rem;color:var(--text-body);font-weight:500;margin-top:4px">
+            A secure on-chain wallet address will be automatically generated and bound to your miner account. No manual wallet entry required!
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="signup-password" placeholder="Min. 6 characters" required>
+        </div>
+
+        <!-- CAPTCHA VERIFICATION -->
+        <div class="captcha-container">
+          <div class="captcha-header">
+            <span class="captcha-label">HUMAN VERIFICATION CAPTCHA</span>
+            <button type="button" class="captcha-refresh" onclick="loadCaptcha()">↻ Refresh</button>
+          </div>
+          <div class="captcha-challenge-row">
+            <div class="captcha-badge" id="captcha-badge-signup">--</div>
+            <input type="hidden" id="captcha-token-signup">
+            <input type="text" id="signup-captcha-answer" class="captcha-input" placeholder="Enter answer" required>
+          </div>
+        </div>
+
+        <div style="font-size:0.82rem;color:var(--primary);font-weight:700;margin-bottom:14px;font-family:'Space Grotesk'">
+          ✔ Guaranteed Minimum Allocation: 50.00 $DOCTOR credited upon sign-up!
+        </div>
+
+        <button type="submit" class="btn btn-solid" style="width:100%;padding:14px;font-size:0.9rem">
+          Create Miner Account & Claim 50 $DOC
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- THE VIOLET MODAL -->
+  <div class="modal-overlay" id="violetModal">
+    <div class="modal modal-violet">
+      <button class="modal-close" onclick="closeVioletModal()">✕</button>
+      <div class="modal-title" style="color:var(--violet)">⚡ VIOLET PROTOCOL VAULT</div>
+      <div class="modal-sub">Exclusive High-Yield Reserve for Doctor Token Members</div>
+
+      <div id="violetModalFeedback" class="feedback-msg"></div>
+
+      <div class="address-box" style="border-color:var(--violet-border)">
+        <span class="address-code violet-code">{{ violet_address }}</span>
+        <button class="copy-btn copy-violet" onclick="copyAddress('{{ violet_address }}', this)">COPY</button>
+      </div>
+
+      <p style="font-size:0.92rem;color:var(--text-secondary);line-height:1.6;margin:16px 0">
+        The Violet Protocol provides verified liquidity backing, multi-chain bridge access, and staking rewards for authenticated Doctor Token participants.
+      </p>
+
+      {% if user %}
+        <button id="claimVioletBtn" class="btn btn-violet" style="width:100%;padding:14px" onclick="claimVioletAllocation()">
+          Claim +250 $DOCTOR Violet Reserve Grant
+        </button>
+      {% else %}
+        <button class="btn btn-violet" style="width:100%;padding:14px" onclick="openModal('signup')">
+          Sign In to Access Violet Vault
+        </button>
+      {% endif %}
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Token Rig Dashboard — Miner {{ user.username }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="alternate icon" href="/favicon.ico">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- SOUND ASSET EMBED: read.mp5 -->
+  <audio id="mainAudio" preload="auto">
+    <source src="{{ url_for('get_read_mp5') }}" type="audio/mpeg">
+    <source src="/read.mp5" type="audio/mpeg">
+    <source src="{{ url_for('static', filename='audio/read.mp5') }}" type="audio/mpeg">
+  </audio>
+
+  <!-- AUDIO BAR: read.mp5 & SOUND CONTROLS -->
+  <div class="audio-bar">
+    <div class="audio-info">
+      <div class="audio-visualizer" id="audioVisualizer">
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+        <div class="visualizer-bar"></div>
+      </div>
+      <div class="audio-label">
+        <span>🎵 SOUND:</span>
+        <strong id="audioTrackName">read.mp5 (Doctor Token Bio-Protocol Audio)</strong>
+      </div>
+    </div>
+
+    <div class="audio-actions">
+      <button class="audio-btn" id="playAudioBtn" onclick="toggleAudioPlayback()">
+        ▶ Play read.mp5
+      </button>
+      <button class="audio-btn" id="aiVoiceBtn" onclick="toggleAiVoiceNarration()">
+        🗣 AI Voice Narrator
+      </button>
+      <button class="audio-btn active" id="sfxToggleBtn" onclick="toggleSoundFX()">
+        🔔 Sound FX: ON
+      </button>
+      <span style="font-family:'Share Tech Mono';font-size:0.75rem;color:var(--muted)">VOL:</span>
+      <input type="range" id="volumeRange" min="0" max="1" step="0.05" value="0.7" style="width:70px;accent-color:var(--green);cursor:pointer" oninput="changeVolume(this.value)">
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="/" class="logo-wrapper">
+      <div class="logo-icon"><span>+</span></div>
+      <div class="logo-text">DOCTOR<span>TOKEN</span></div>
+    </a>
+
+    <div class="nav-btns">
+      <!-- THE EXCLUSIVE VIOLET BUTTON AFTER LOGIN -->
+      <button class="btn btn-violet" onclick="openVioletModal()" title="Access Violet Protocol Reserve">
+        <span>⚡ VIOLET VAULT</span>
+      </button>
+
+      <a href="/" class="btn btn-outline">Home</a>
+      <button class="btn btn-outline" style="border-color:#ff5f56;color:#ff9490" onclick="handleLogout()">Sign Out</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-wrapper">
+    <!-- DASHBOARD HEADER -->
+    <div class="dash-header">
+      <div class="dash-user-info">
+        <div class="user-avatar">{{ user.username[0].upper() }}</div>
+        <div>
+          <div style="font-family:'Orbitron';font-weight:700;font-size:1.2rem;color:#fff">
+            Miner: <span style="color:var(--green)">{{ user.username }}</span>
+          </div>
+          <div style="font-family:'Share Tech Mono';font-size:0.8rem;color:var(--muted)">
+            Worker ID: <strong>{{ user.miner_worker_id }}</strong> &bull; Founder: <strong>{{ founder_name }}</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action: The Violet Protocol Trigger Button -->
+      <div style="display:flex;gap:12px;align-items:center">
+        <button class="btn btn-violet" onclick="openVioletModal()">
+          <span>⚡ Claim Violet Allocation (+250 $DOC)</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- METRICS GRID -->
+    <div class="dash-stats-grid">
+      <div class="dash-card">
+        <div class="stat-label">DOCTOR BALANCE</div>
+        <div class="dash-card-val green" id="user-balance-display">
+          {{ "%.2f"|format(user.balance) }} $DOCTOR
+        </div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:6px">
+          Includes {{ min_allocation }} $DOC Genesis Grant
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="stat-label">RIG HASHRATE</div>
+        <div class="dash-card-val" id="rig-live-hashrate">0.00 MH/s</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:6px">
+          Status: <span id="miner-status-badge" style="color:var(--muted)">STANDBY</span>
+        </div>
+      </div>
+
+      <div class="dash-card">
+        <div class="stat-label">ACCEPTED SHARES</div>
+        <div class="dash-card-val" id="rig-accepted-shares">0</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:6px">PoW Difficulty: 00 (Target)</div>
+      </div>
+
+      <div class="dash-card" style="border-color:var(--border-violet)">
+        <div class="stat-label" style="color:var(--violet-bright)">MINED BLOCKS</div>
+        <div class="dash-card-val violet" id="rig-mined-blocks">0</div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:6px">
+          Min. Reward: +{{ min_reward }} $DOC / Block
+        </div>
+      </div>
+    </div>
+
+    <!-- MINER CONFIGURATION & RIG ACTIVATION (MINING PROCESS) -->
+    <div style="margin: 20px 40px; display: grid; grid-template-columns: 1fr 1.5fr; gap: 24px;">
+      
+      <!-- MINER INFORMATION FORM -->
+      <div class="dash-card">
+        <div class="card-header-badge">
+          <div class="card-entity-title">Miner Information & Rig Setup</div>
+          <span class="status-pill">SHA-256 READY</span>
+        </div>
+        <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px">
+          The token will mine when you add your information and click Start Mining Rig.
+        </p>
+
+        <div class="form-group">
+          <label>Worker Tag Name</label>
+          <input type="text" id="rig-worker-name" value="{{ user.miner_worker_id }}">
+        </div>
+
+        <div class="form-group">
+          <label>Payout Wallet Address</label>
+          <input type="text" id="rig-wallet-address" value="{{ user.wallet_address }}">
+        </div>
+
+        <div style="display:flex;gap:12px">
+          <div class="form-group" style="flex:1">
+            <label>CPU/GPU Threads</label>
+            <select id="rig-threads">
+              <option value="2">2 Threads</option>
+              <option value="4" selected>4 Threads</option>
+              <option value="8">8 Threads</option>
+              <option value="16">16 Threads (Max)</option>
+            </select>
+          </div>
+          <div class="form-group" style="flex:1">
+            <label>Minimum Reward</label>
+            <input type="text" value="{{ min_reward }} $DOCTOR" readonly style="opacity:0.8">
+          </div>
+        </div>
+
+        <div style="margin-top:12px;display:flex;gap:12px">
+          <button id="startMinerBtn" class="btn btn-solid" style="flex:1;padding:12px" onclick="doctorRig.start()">
+            ▶ START MINING RIG
+          </button>
+          <button id="stopMinerBtn" class="btn btn-outline" style="flex:1;padding:12px;border-color:#ff5f56;color:#ff9490;display:none" onclick="doctorRig.stop()">
+            ⏹ PAUSE MINER
+          </button>
+        </div>
+      </div>
+
+      <!-- PROTOCOL ADDRESSES (PRANTHY & VIOLET QUICK ACCESS) -->
+      <div class="dash-card" style="border-color:var(--border-violet)">
+        <div class="card-header-badge">
+          <div class="card-entity-title" style="color:var(--violet-bright)">Doctor Chain & Violet Endpoints</div>
+          <button class="btn btn-violet" style="padding:4px 10px;font-size:0.65rem" onclick="openVioletModal()">
+            ⚡ Open Violet Vault
+          </button>
+        </div>
+
+        <!-- PRANTHY ADDRESS -->
+        <div style="margin-bottom:14px">
+          <div style="font-family:'Share Tech Mono';font-size:0.75rem;color:var(--green)">
+            PRANTHY ECOSYSTEM CORE NODE ADDRESS:
+          </div>
+          <div class="address-box" style="margin:6px 0">
+            <span class="address-code" style="font-size:0.8rem">{{ pranthy_address }}</span>
+            <button class="copy-btn" onclick="copyAddress('{{ pranthy_address }}', this)">COPY</button>
+          </div>
+        </div>
+
+        <!-- VIOLET ADDRESS -->
+        <div style="margin-bottom:14px">
+          <div style="font-family:'Share Tech Mono';font-size:0.75rem;color:var(--violet-bright)">
+            VIOLET PROTOCOL TREASURY & VAULT ADDRESS:
+          </div>
+          <div class="address-box" style="border-color:var(--border-violet);margin:6px 0">
+            <span class="address-code violet-code" style="font-size:0.8rem">{{ violet_address }}</span>
+            <button class="copy-btn copy-violet" onclick="copyAddress('{{ violet_address }}', this)">COPY</button>
+          </div>
+        </div>
+
+        <div style="font-size:0.8rem;color:var(--muted)">
+          Founder & Chief Architect: <strong>{{ founder_name }}</strong> &bull; Copyright © 2026 Doctor Token
+        </div>
+      </div>
+
+    </div>
+
+    <!-- LIVE MINING CONSOLE / TERMINAL -->
+    <div class="terminal-card">
+      <div class="terminal-header">
+        <div>
+          <span>⚡ DOCTOR-CHAIN BIO-MINER TERMINAL — WORKER: {{ user.miner_worker_id }}</span>
+        </div>
+        <div>
+          <span>ALGORITHM: SHA-256 (POW) &bull; TARGET DIFFICULTY: 00</span>
+        </div>
+      </div>
+      <div class="terminal-logs" id="terminal-logs">
+        <div>[SYSTEM READY] Authenticated as Miner {{ user.username }}.</div>
+        <div>[ALLOCATION VERIFIED] Received Genesis Minimum Allocation of {{ min_allocation }} $DOCTOR.</div>
+        <div>[PRANTHY NODE] Oracle synchronization connected to {{ pranthy_address[:12] }}...</div>
+        <div>[VIOLET PROTOCOL] Liquidity bridge handshake confirmed with {{ violet_address[:12] }}...</div>
+        <div style="color:var(--green)">[STANDBY] Add or confirm your miner information above and press 'START MINING RIG'.</div>
+      </div>
+    </div>
+
+    <!-- ON-CHAIN MINING BLOCKS & ALLOCATIONS LEDGER -->
+    <div class="data-table-wrapper">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <div style="font-family:'Orbitron';font-size:1.1rem;color:#fff">
+          Doctor Chain Live Blocks & Allocations
+        </div>
+        <span class="status-pill">SQLite Node Synchronized</span>
+      </div>
+
+      <table class="crypto-table">
+        <thead>
+          <tr>
+            <th>Block Height</th>
+            <th>Block Hash (SHA-256)</th>
+            <th>Status</th>
+            <th>Reward</th>
+            <th>Timestamp</th>
+          </tr>
+        </thead>
+        <tbody id="live-blocks-tbody">
+          {% for alloc in allocations %}
+          <tr>
+            <td style="color:var(--green);font-family:'Orbitron'">#ALLOC-{{ alloc.id }}</td>
+            <td style="font-family:'Share Tech Mono';color:var(--green-light)">{{ alloc.tx_hash[:24] }}...</td>
+            <td><span class="status-pill">{{ alloc.allocation_type }}</span></td>
+            <td style="color:var(--green);font-weight:bold">+{{ alloc.amount }} $DOC</td>
+            <td style="font-size:0.8rem;color:var(--muted)">{{ alloc.timestamp }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <!-- THE VIOLET MODAL (ACCESSIBLE VIA VIOLET BUTTON) -->
+  <div class="modal-overlay" id="violetModal">
+    <div class="modal modal-violet">
+      <button class="modal-close" onclick="closeVioletModal()">✕</button>
+      <div class="modal-title" style="color:var(--violet-bright)">⚡ VIOLET PROTOCOL VAULT</div>
+      <div class="modal-sub">Exclusive High-Yield Reserve & Staking Terminal</div>
+
+      <div id="violetModalFeedback" class="feedback-msg"></div>
+
+      <div style="margin:12px 0">
+        <div style="font-family:'Share Tech Mono';font-size:0.75rem;color:var(--violet-bright);margin-bottom:4px">
+          VERIFIED VIOLET VAULT SMART CONTRACT ADDRESS:
+        </div>
+        <div class="address-box" style="border-color:var(--border-violet)">
+          <span class="address-code violet-code">{{ violet_address }}</span>
+          <button class="copy-btn copy-violet" onclick="copyAddress('{{ violet_address }}', this)">COPY</button>
+        </div>
+      </div>
+
+      <p style="font-size:0.88rem;color:#d8b4fe;line-height:1.6;margin:16px 0">
+        The Violet Protocol provides multi-chain liquidity, yield boost multipliers, and deep reserves for authenticated Doctor Token miners.
+      </p>
+
+      <div style="background:rgba(168,85,247,0.1);border:1px solid var(--border-violet);padding:14px;margin-bottom:16px">
+        <div style="font-family:'Share Tech Mono';font-size:0.8rem;color:var(--violet-bright)">
+          BONUS ALLOCATION ELIGIBILITY:
+        </div>
+        <div style="font-size:1.1rem;font-family:'Orbitron';color:#fff;margin-top:4px">
+          +250.00 $DOCTOR Special Reserve Grant
+        </div>
+      </div>
+
+      <button id="claimVioletBtn" class="btn btn-violet" style="width:100%;padding:14px" onclick="claimVioletAllocation()">
+        ⚡ Claim +250 $DOCTOR Violet Allocation Now
+      </button>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/mining.js') }}"></script>
+</body>
+</html>
+
